@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PS5Studio</AssemblyName>
+    <RootNamespace>PS5Studio</RootNamespace>
+    <ApplicationIcon>..\assets\ps5studio.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="MainForm.cs;Program.cs" />
+    <Resource Include="..\assets\ps5studio.ico" Link="assets\ps5studio.ico" />
+    <Resource Include="..\assets\ps5studio-logo.png" Link="assets\ps5studio-logo.png" />
+  </ItemGroup>
+</Project>
+

@@ -1,0 +1,101 @@
+<Window x:Class="PS5Studio.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="PS5 Studio" Width="1160" Height="780" MinWidth="940" MinHeight="680"
+        WindowStyle="None" ResizeMode="CanResize" Background="#080910"
+        Foreground="{StaticResource TextBrush}" FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Icon="/PS5Studio;component/assets/ps5studio.ico">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="42" CornerRadius="14" GlassFrameThickness="0" ResizeBorderThickness="6" UseAeroCaptionButtons="False" />
+  </shell:WindowChrome.WindowChrome>
+  <Window.Resources>
+    <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="#141622"/><Setter Property="BorderBrush" Value="#25283A"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="14"/></Style>
+    <Style x:Key="FieldCaption" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource MutedBrush}"/><Setter Property="FontSize" Value="12"/><Setter Property="Margin" Value="1,0,0,7"/></Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="{StaticResource TextBrush}"/><Setter Property="Background" Value="#0C0D14"/><Setter Property="BorderBrush" Value="#33364B"/><Setter Property="Padding" Value="9,6"/><Setter Property="MinHeight" Value="0"/>
+      <Setter Property="ItemContainerStyle"><Setter.Value><Style TargetType="ComboBoxItem"><Setter Property="Foreground" Value="#E9EAF5"/><Setter Property="Background" Value="#171925"/><Setter Property="Padding" Value="9,7"/><Style.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter Property="Background" Value="#30304C"/></Trigger></Style.Triggers></Style></Setter.Value></Setter>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox"><Grid><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7"/><ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Background="Transparent" BorderThickness="0"><ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"><Path Data="M 0 0 L 4 4 L 8 0 Z" Fill="#A1A7BE" Width="8" Height="4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0"/></Border></ControlTemplate></ToggleButton.Template></ToggleButton><ContentPresenter Margin="10,0,26,0" VerticalAlignment="Center" HorizontalAlignment="Left" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" IsHitTestVisible="False"/><Popup Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade"><Border Background="#171925" BorderBrush="#373A52" BorderThickness="1" CornerRadius="7" Margin="0,4,0,0"><ScrollViewer MaxHeight="280" CanContentScroll="True"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer></Border></Popup></Grid></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="DataGridColumnHeader">
+      <Setter Property="Background" Value="#191B29"/><Setter Property="Foreground" Value="#ADB4CC"/><Setter Property="BorderBrush" Value="#2A2D40"/><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="FontSize" Value="11"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Padding" Value="11,10"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+    <Style TargetType="DataGridRow">
+      <Setter Property="Background" Value="#11131D"/><Setter Property="Foreground" Value="#E3E6F1"/><Setter Property="BorderThickness" Value="0"/><Setter Property="MinHeight" Value="33"/>
+      <Style.Triggers><Trigger Property="ItemsControl.AlternationIndex" Value="1"><Setter Property="Background" Value="#151722"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#31305C"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers>
+    </Style>
+    <Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="10,5"/><Setter Property="VerticalContentAlignment" Value="Center"/><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers></Style>
+  </Window.Resources>
+  <Grid Background="#080910" ClipToBounds="True">
+    <Border CornerRadius="14" BorderBrush="#303247" BorderThickness="1" Background="#080910" Margin="0" SnapsToDevicePixels="True">
+      <Grid x:Name="WindowContent" ClipToBounds="True" SizeChanged="WindowContent_SizeChanged" UseLayoutRounding="True" SnapsToDevicePixels="True">
+        <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition Height="62"/><RowDefinition Height="94"/><RowDefinition Height="66"/><RowDefinition Height="68"/><RowDefinition Height="*"/><RowDefinition Height="66"/></Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#0C0D15" BorderBrush="#25283A" BorderThickness="0,0,0,1" CornerRadius="14,14,0,0">
+          <Grid Margin="16,0,10,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/><ColumnDefinition Width="42"/><ColumnDefinition Width="42"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions>
+            <Image Source="/PS5Studio;component/assets/ps5studio-logo.png" Width="23" Height="23" Stretch="Uniform" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="PS5 Studio" FontSize="12" Foreground="#BCC1D5" VerticalAlignment="Center" Margin="8,0,0,0"/>
+            <Button Grid.Column="2" shell:WindowChrome.IsHitTestVisibleInChrome="True" Content="—" Click="Minimize_Click" Background="Transparent" BorderThickness="0" Foreground="#9DA2B8" FontSize="14" Padding="0"/>
+            <Button Grid.Column="3" shell:WindowChrome.IsHitTestVisibleInChrome="True" Content="□" Click="Maximize_Click" Background="Transparent" BorderThickness="0" Foreground="#9DA2B8" FontSize="13" Padding="0"/>
+            <Button Grid.Column="4" shell:WindowChrome.IsHitTestVisibleInChrome="True" Content="×" Click="Close_Click" Background="Transparent" BorderThickness="0" Foreground="#9DA2B8" FontSize="18" Padding="0"/>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="1" Margin="24,0,24,0">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="PS5 STUDIO" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TitleGradient}" Margin="0,0,20,0"/>
+            <TextBlock Text="Media Gallery transfer" FontSize="13" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="22,0,22,10" Padding="16,12">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition Width="100"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,12,0"><TextBlock Text="PS5 address" Style="{StaticResource FieldCaption}"/><TextBox x:Name="HostBox" Style="{StaticResource InputBox}" ToolTip="Enter your PS5's local IP address" Text="" Height="38"/></StackPanel>
+            <StackPanel Grid.Column="1" Margin="0,0,12,0"><TextBlock Text="FTP port" Style="{StaticResource FieldCaption}"/><TextBox x:Name="PortBox" Style="{StaticResource InputBox}" Text="2121" Height="38"/></StackPanel>
+            <Button Grid.Column="2" Content="Test connection" Style="{StaticResource RoundButton}" Margin="0,20,10,0" Click="TestConnection_Click" Height="38"/>
+            <Button Grid.Column="3" Content="Refresh gallery" Style="{StaticResource AccentButton}" Margin="0,20,0,0" Click="Refresh_Click" Height="38"/>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="3" Margin="24,2,24,6">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="54"/><ColumnDefinition Width="*"/><ColumnDefinition Width="92"/><ColumnDefinition Width="166"/><ColumnDefinition Width="126"/><ColumnDefinition Width="82"/></Grid.ColumnDefinitions>
+          <TextBlock Text="Save to" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <TextBox x:Name="DestinationBox" Grid.Column="1" Style="{StaticResource InputBox}" VerticalAlignment="Center" Height="38" Margin="0,0,10,0"/>
+          <Button Grid.Column="2" Content="Browse…" Style="{StaticResource RoundButton}" Height="38" Margin="0,0,10,0" Click="Browse_Click"/>
+          <Button Grid.Column="3" Content="Download selected" Style="{StaticResource AccentButton}" Height="38" Margin="0,0,10,0" Click="DownloadSelected_Click"/>
+          <Button Grid.Column="4" Content="Download all" Style="{StaticResource RoundButton}" Height="38" Margin="0,0,10,0" Click="DownloadAll_Click"/>
+          <Button Grid.Column="5" Content="Cancel" Style="{StaticResource RoundButton}" Height="38" Click="Cancel_Click"/>
+        </Grid>
+        <Grid Grid.Row="4" Margin="24,0,24,4">
+          <Grid.RowDefinitions><RowDefinition Height="30"/><RowDefinition Height="30"/></Grid.RowDefinitions>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="ACTUAL CONSOLE FILES" FontWeight="Bold" FontSize="12" Foreground="#AEB5CD" VerticalAlignment="Center" Margin="0,0,14,0"/>
+            <TextBlock x:Name="CountText" Text="0 items" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+            <ComboBox x:Name="FilterBox" Width="142" Height="30" MinHeight="0" Padding="9,3" VerticalAlignment="Center" SelectedIndex="0" SelectionChanged="Filter_Changed"><ComboBoxItem Content="All media"/><ComboBoxItem Content="Videos"/><ComboBoxItem Content="Screenshots"/></ComboBox>
+          </StackPanel>
+          <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Content="Hide selected" Style="{StaticResource RoundButton}" Height="29" Padding="13,4" Margin="0,0,8,0" Click="Hide_Click"/>
+            <Button Content="Restore selected" Style="{StaticResource RoundButton}" Height="29" Padding="13,4" Margin="0,0,12,0" Click="Restore_Click"/>
+            <CheckBox x:Name="ShowHiddenCheck" Content="Show hidden" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Checked="Visibility_Changed" Unchecked="Visibility_Changed"/>
+            <CheckBox x:Name="RecentCheck" Content="Last 24 hours" IsChecked="True" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="16,0,0,0" Checked="Visibility_Changed" Unchecked="Visibility_Changed"/>
+          </StackPanel>
+        </Grid>
+        <Border Grid.Row="5" Margin="22,0,22,10" CornerRadius="10" BorderBrush="#292C3E" BorderThickness="1" Background="#11131D" ClipToBounds="True">
+          <DataGrid x:Name="GalleryGrid" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" IsReadOnly="True" SelectionMode="Extended" SelectionUnit="FullRow" GridLinesVisibility="None" HeadersVisibility="Column" RowHeaderWidth="0" Background="Transparent" BorderThickness="0" AlternationCount="2" FontSize="12" MouseDoubleClick="Gallery_DoubleClick">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="TYPE" Binding="{Binding DisplayType}" Width="102"/>
+              <DataGridTextColumn Header="NAME" Binding="{Binding Name}" Width="250"/>
+              <DataGridTextColumn Header="SIZE" Binding="{Binding DisplaySize}" Width="100"/>
+              <DataGridTextColumn Header="DATE MODIFIED" Binding="{Binding DisplayModified}" Width="155"/>
+              <DataGridTextColumn Header="PS5 PATH" Binding="{Binding RemotePath}" Width="*"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Border>
+        <Grid Grid.Row="6" Margin="24,0,24,10">
+          <Grid.RowDefinitions><RowDefinition Height="10"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <ProgressBar x:Name="TransferProgress" Minimum="0" Maximum="100" Value="0" Height="5" Background="#202235" BorderThickness="0" Foreground="{StaticResource AccentGradient}"/>
+          <TextBlock x:Name="StatusText" Grid.Row="1" Text="Enter your PS5's local IP. An FTP service must already be running on the console." Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>
+
